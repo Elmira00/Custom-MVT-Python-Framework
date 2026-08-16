@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Məhsullar / Elanlar</title>
+    <style>
+        body { background-color: #121212; color: #fff; font-family: sans-serif; padding: 40px; }
+        .container { max-width: 700px; margin: 0 auto; background: #1e1e1e; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
+        th { background-color: #2c2c2c; }
+        input { padding: 8px; margin: 5px 0; background: #2c2c2c; border: 1px solid #444; color: #fff; border-radius: 4px; width: 100%; box-sizing: border-box; }
+        button { background: #4ade80; color: #000; border: none; padding: 10px 15px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-top: 10px; width: 100%; }
+        button:hover { background: #22c55e; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/">&larr; Home</a>
+        <h2>Məhsullar və Elanlar</h2>
+        
+        <div style="background: #252525; padding: 15px; border-radius: 6px; margin-top: 20px;">
+            <h3>Yeni Məhsul Əlavə Et</h3>
+            <form action="/products/add/" method="POST">
+    <input type="text" name="name" placeholder="Məhsulun adı" >
+    <input type="text" name="price" placeholder="Qiyməti" >
+    <button type="submit">Əlavə Et</button>
+</form>
+        </div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Məhsul Adı</th>
+                <th>Qiymət</th>
+                <th>Operasiya</th>
+            </tr>
+            {{ products_table_rows }}
+        </table>
+    </div>
+</body>
+</html>
