@@ -42,27 +42,13 @@ def monitor_dashboard_view(request):
         <meta charset="UTF-8">
         <title>MVT System Monitor</title>
         <style>
-            body {{
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                background-color: #121212;
-                color: #e0e0e0;
-                margin: 0;
-                padding: 30px;
-            }}
-            .container {{
-                max-width: 900px;
-                margin: 0 auto;
-                background: #1e1e1e;
-                padding: 20px;
-                border-radius: 10px;
-                box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-            }}
-            h1 {{ border-bottom: 2px solid #333; padding-bottom: 10px; color: #ffffff; }}
-            .stats {{ margin-bottom: 20px; font-size: 16px; color: #a0a0a0; }}
-            table {{ width: 100%; border-collapse: collapse; margin-top: 10px; }}
+            body {{ font-family: sans-serif; background: #121212; color: #e0e0e0; padding: 30px; }}
+            .container {{ max-width: 900px; margin: 0 auto; background: #1e1e1e; padding: 20px; border-radius: 10px; }}
+            h1 {{ border-bottom: 2px solid #333; padding-bottom: 10px; }}
+            .stats {{ margin-bottom: 20px; color: #a0a0a0; }}
+            table {{ width: 100%; border-collapse: collapse; }}
             th, td {{ padding: 12px; text-align: left; border-bottom: 1px solid #333; }}
-            th {{ background-color: #2c2c2c; color: #ffffff; font-weight: 600; }}
-            tr:hover {{ background-color: #252525; }}
+            th {{ background: #2c2c2c; }}
         </style>
     </head>
     <body>

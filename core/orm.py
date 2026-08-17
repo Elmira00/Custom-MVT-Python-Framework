@@ -8,18 +8,15 @@ class QuerySet:
 
     def all(self):
         cache_key = f"{self.table_name}:all"
-        
         cached_data = query_cache.get(cache_key)
+        
         if cached_data is not None:
-            print(f"[CACHE HIT]  '{self.table_name}' məlumatları RAM-dan (keşdən) oxundu!")
             return cached_data
 
-        print(f"[CACHE MISS]  '{self.table_name}' məlumatları birbaşa SQlite bazasından oxundu.")
         from core.database import db 
         query = f"SELECT * FROM {self.table_name}"
         cursor = db.execute(query)
-        rows = cursor.fetchall()
-        results = [self.model_class(**row) for row in rows]
+        results = [self.model_class(**row) for row in cursor.fetchall()]
         
         query_cache.set(cache_key, results)
         return results
@@ -29,7 +26,7 @@ class QuerySet:
         fields = list(kwargs.keys())
         values = list(kwargs.values())
         
-        placeholders = ", ".join(["?" for _ in values])
+        placeholders = ", ".join(["?"] * len(values))
         columns = ", ".join(fields)
         
         query = f"INSERT INTO {self.table_name} ({columns}) VALUES ({placeholders})"
@@ -40,8 +37,6 @@ class QuerySet:
             setattr(instance, 'id', cursor.lastrowid)
             
         query_cache.invalidate(self.table_name)
-        print(f"[CACHE INVALIDATE] Yeni məlumat əlavə olunduğu üçün '{self.table_name}' keşi təmizləndi.")
-        
         return instance
 
     def get(self, **kwargs):
@@ -51,6 +46,7 @@ class QuerySet:
         query = f"SELECT * FROM {self.table_name} WHERE {key} = ?"
         cursor = db.execute(query, (value,))
         row = cursor.fetchone()
+        
         if row:
             return self.model_class(**row)
         return None
@@ -61,8 +57,7 @@ class QuerySet:
         value = kwargs[key]
         query = f"SELECT * FROM {self.table_name} WHERE {key} = ?"
         cursor = db.execute(query, (value,))
-        rows = cursor.fetchall()
-        return [self.model_class(**row) for row in rows]
+        return [self.model_class(**row) for row in cursor.fetchall()]
 
     def delete(self, **kwargs):
         from core.database import db 
@@ -72,8 +67,6 @@ class QuerySet:
         db.execute(query, (value,))
         
         query_cache.invalidate(self.table_name)
-        print(f"[CACHE INVALIDATE] Məlumat silindiyi üçün '{self.table_name}' keşi təmizləndi.")
-
 
 class ModelMetaclass(type):
     def __new__(mcs, name, bases, attrs):
@@ -95,7 +88,6 @@ class ModelMetaclass(type):
         klass = super().__new__(mcs, name, bases, attrs)
         klass.objects = QuerySet(klass)
         return klass
-
 
 class Model(metaclass=ModelMetaclass):
     def __init__(self, **kwargs):
